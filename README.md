@@ -1,6 +1,9 @@
 # qwenpaw-tavily-skills
 
-QwenPaw agent 的 **Tavily 联网能力** skill。实时联网搜索、抽正文、摸站点结构、批量抓栏目、出带引用的深度调研报告。
+> 与宿主无关：只在 QwenPaw 上开发/验证过，但脚本不依赖任何 agent SDK，
+> 拷到任何支持 Agent Skills 约定的宿主（DeepSeek Harness、Claude Code、Codex 等）都能用。
+
+**Tavily 联网能力** skill，与宿主无关。实时联网搜索、抽正文、摸站点结构、批量抓栏目、出带引用的深度调研报告。
 
 纯 Python 标准库（urllib）实现，**零第三方依赖**，输出 JSON。**不需要安装官方 tvly CLI**。
 
@@ -17,13 +20,18 @@ QwenPaw agent 的 **Tavily 联网能力** skill。实时联网搜索、抽正文
 
 ## 安装
 
-把仓库根目录复制到 QwenPaw 工作区的 `skills/` 下：
+本仓库是一个**与宿主无关**的 Agent Skill 包：`SKILL.md` 是指令，`scripts/tavily.py` 是可独立运行的 CLI，
+不 import 任何 agent SDK，核心逻辑只用 Python 标准库。
 
 ```bash
-cp -r qwenpaw-tavily-skills /path/to/qwenpaw/workspaces/default/skills/tavily
+git clone https://github.com/BUGJI/qwenpaw-tavily-skills
+cp -r qwenpaw-tavily-skills ~/skills/tavily          # 目录名用 tavily
 ```
 
-QwenPaw 自动发现并注册（初始 disabled，在 agent 配置里启用即可）。
+只要宿主支持 Agent Skills 约定（`skills/<name>/SKILL.md`），拷进去即可被发现；
+宿主若要求显式启用，在它的技能/agent 配置里打开这个 skill。
+也可以完全不用 skill 机制，直接 `python3 scripts/tavily.py <子命令>` 当普通命令行工具用。
+
 
 ## 配置
 

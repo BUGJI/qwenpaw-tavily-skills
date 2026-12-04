@@ -21,13 +21,15 @@ description: 'Use this skill when you need live web data: real-time web search, 
 
 ## 安装
 
-把本目录复制到 QwenPaw 工作区的 `skills/` 下，目录名用 `tavily`：
+复制到宿主的 skills 目录，目录名用 `tavily`：
 
 ```bash
-cp -r qwenpaw-tavily-skills /path/to/qwenpaw/workspaces/default/skills/tavily
+git clone https://github.com/BUGJI/qwenpaw-tavily-skills
+cp -r qwenpaw-tavily-skills ~/skills/tavily
 ```
 
-QwenPaw 会自动发现并注册（初始为 disabled，需在 agent 配置里启用）。
+任何支持 Agent Skills 约定（`skills/<name>/SKILL.md`）的宿主都能发现它；宿主若要求
+显式启用，在它的技能配置里打开。也可以直接 `python3 scripts/tavily.py` 当普通 CLI 用。
 
 ## 配置
 
